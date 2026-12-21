@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Bands: 32 ISO 1/3-Octave](https://img.shields.io/badge/Bands-32%20ISO%201%2F3--Octave-gold.svg)](#iec-61260-32-band-standard)
-[![Formats: JSON · EqualizerAPO · AutoEQ · CSV](https://img.shields.io/badge/Formats-JSON%20%7C%20EqualizerAPO%20%7C%20AutoEQ%20%7C%20CSV-brightgreen.svg)](#supported-formats)
+[![Formats: JSON · EqualizerAPO · AutoEQ · EasyEffects · CSV](https://img.shields.io/badge/Formats-JSON%20%7C%20EqualizerAPO%20%7C%20AutoEQ%20%7C%20EasyEffects%20%7C%20CSV-brightgreen.svg)](#supported-formats)
 
 An open-source, headroom-safe collection of **16 curated 32-band ISO 1/3-octave Graphic EQ presets** (`20 Hz` to `20 kHz`) engineered for live online AM/FM radio, spoken-word podcasts, lossless FLAC/WAV playback, headphones, smartphone speakers, and in-car audio systems.
 
@@ -14,13 +14,14 @@ Maintained by **Phoenix Global Studios**, creators of **[HiFi Radio: Live AM FM 
 
 ## Supported Formats
 
-All 16 presets are stored canonically in `presets/json/` and deterministically exported into three universal desktop/mobile/DSP formats:
+All 16 presets are stored canonically in `presets/json/` and deterministically exported into four universal desktop/mobile/DSP formats:
 
 | Directory | Format | Ready For |
 | :--- | :--- | :--- |
 | `presets/json/*.json` | Canonical JSON + [JSON Schema](schema/eq-preset.schema.json) | Custom audio players, Android/iOS DSP apps, Web Audio |
 | `presets/equalizer-apo/*.txt` | `Preamp:` + `GraphicEQ:` | Windows EqualizerAPO, Peace GUI |
 | `presets/autoeq-graphiceq/*.txt` | Single-line `GraphicEQ:` | AutoEQ-compatible mobile & desktop graphic equalizers |
+| `presets/easyeffects/*.json` | 32-Band PipeWire Equalizer JSON | Linux EasyEffects (PipeWire) system-wide audio DSP |
 | `presets/csv/*.csv` | `frequency_hz,gain_db` | Python / NumPy / SciPy / MATLAB plotting & filter design |
 
 ---

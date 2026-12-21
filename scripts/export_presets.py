@@ -7,6 +7,7 @@ Zero external dependencies (Python 3.8+).
 Exports all JSON presets in presets/json/ to:
   - presets/equalizer-apo/*.txt    (EqualizerAPO Preamp + GraphicEQ format)
   - presets/autoeq-graphiceq/*.txt (Single-line AutoEQ GraphicEQ format)
+  - presets/easyeffects/*.json     (Linux PipeWire EasyEffects 32-band Equalizer JSON)
   - presets/csv/*.csv              (Two-column frequency_hz,gain_db CSV)
 
 Usage:
@@ -23,6 +24,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 JSON_DIR = os.path.join(ROOT, "presets", "json")
 APO_DIR = os.path.join(ROOT, "presets", "equalizer-apo")
 AUTOEQ_DIR = os.path.join(ROOT, "presets", "autoeq-graphiceq")
+EASYEFFECTS_DIR = os.path.join(ROOT, "presets", "easyeffects")
 CSV_DIR = os.path.join(ROOT, "presets", "csv")
 
 ISO_32_BANDS_HZ = [
@@ -56,7 +58,7 @@ def validate_preset(p: dict, fname: str) -> None:
 
 
 def export_all() -> int:
-    for d in (APO_DIR, AUTOEQ_DIR, CSV_DIR):
+    for d in (APO_DIR, AUTOEQ_DIR, EASYEFFECTS_DIR, CSV_DIR):
         os.makedirs(d, exist_ok=True)
     files = sorted(glob.glob(os.path.join(JSON_DIR, "*.json")))
     assert files, f"No JSON presets found in {JSON_DIR}"
@@ -83,7 +85,44 @@ def export_all() -> int:
         with open(os.path.join(AUTOEQ_DIR, f"{pid}.txt"), "w", encoding="utf-8", newline="\n") as f:
             f.write(f"GraphicEQ: {pairs}\n")
 
-        # 3. CSV (.csv)
+        # 3. Linux PipeWire EasyEffects 32-band Equalizer JSON (.json)
+        ee_bands = {}
+        for idx, (f, g) in enumerate(zip(p["frequencies_hz"], p["gains_db"])):
+            ee_bands[f"band{idx}"] = {
+                "frequency": float(f),
+                "gain": round(float(g), 1),
+                "mode": "RLC (BT)",
+                "mute": False,
+                "q": 4.36,
+                "slope": "x1",
+                "solo": False,
+                "type": "Bell",
+                "width": 4.0,
+            }
+        ee_obj = {
+            "output": {
+                "blocklist": [],
+                "equalizer#0": {
+                    "balance": 0.0,
+                    "bypass": False,
+                    "input-gain": round(float(p["preamp_db"]), 1),
+                    "left": ee_bands,
+                    "mode": "IIR",
+                    "num-bands": 32,
+                    "output-gain": 0.0,
+                    "pitch-left": 0.0,
+                    "pitch-right": 0.0,
+                    "right": ee_bands,
+                    "split-channels": False,
+                },
+                "plugins_order": ["equalizer#0"],
+            }
+        }
+        with open(os.path.join(EASYEFFECTS_DIR, f"{pid}.json"), "w", encoding="utf-8", newline="\n") as f:
+            json.dump(ee_obj, f, indent=2)
+            f.write("\n")
+
+        # 4. CSV (.csv)
         csv_lines = ["frequency_hz,gain_db"] + [
             f"{fmt_freq(f)},{float(g):.1f}" for f, g in zip(p["frequencies_hz"], p["gains_db"])
         ]
@@ -122,4 +161,4 @@ if __name__ == "__main__":
         plot_ascii(sys.argv[2])
     else:
         n = export_all()
-        print(f"[PASS] Validated & exported {n} ISO 32-band EQ presets -> EqualizerAPO, AutoEQ GraphicEQ & CSV.")
+        print(f"[PASS] Validated & exported {n} ISO 32-band EQ presets -> EqualizerAPO, AutoEQ GraphicEQ, Linux EasyEffects & CSV.")
