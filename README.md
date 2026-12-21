@@ -62,16 +62,33 @@ Every curve uses the exact 32-band 1/3-octave frequency grid (`Hz`):
 
 ---
 
-## Quick Start (Validator, Exporter & Curve Visualizer)
+## Quick Start (Installable CLI, Typed Validator & Curve Visualizer)
 
-Requires only **Python 3.8+** (zero third-party dependencies):
+Requires **Python 3.10+** with **zero third-party runtime dependencies** (packaged via `pyproject.toml`, typed frozen `@dataclass` schema validation, `pathlib.Path`, `argparse`, and stdlib `logging`):
 
 ```bash
-# Validate all 16 JSON presets (headroom clipping guard + 32-band check) and regenerate exports
-python scripts/export_presets.py
+# Install the CLI into your environment (editable or standard)
+pip install -e .
 
-# Inspect any curve visually in your terminal
-python scripts/export_presets.py --plot vocal_news_clarity
+# Validate all 16 JSON presets (headroom clipping guard + IEC 61260 32-band check)
+iso-eq-presets validate
+
+# Regenerate EqualizerAPO, AutoEQ GraphicEQ, PipeWire EasyEffects, and CSV exports
+iso-eq-presets export
+
+# List all presets or inspect any curve in your terminal
+iso-eq-presets list
+iso-eq-presets plot vocal_news_clarity
+
+# Run the stdlib unit test suite (including python -O to verify zero assert-based validation)
+python -m unittest discover -s tests -v
+```
+
+Prefer not to install? You can also run directly from a source checkout:
+
+```bash
+python scripts/export_presets.py validate
+python scripts/export_presets.py plot vocal_news_clarity
 ```
 
 ---
@@ -97,6 +114,6 @@ Want to test live online AM/FM radio tuning in your browser or use a full 32-ban
 
 ## Contributing & License
 
-Pull requests adding well-documented, clipping-safe 32-band ISO curves (or converters for additional open-source audio players) are welcome! Just make sure `python scripts/export_presets.py` passes with zero errors before submitting.
+Pull requests adding well-documented, clipping-safe 32-band ISO curves (or converters for additional open-source audio players) are welcome! Just make sure `iso-eq-presets validate` and `python -m unittest discover -s tests` pass with zero errors before submitting.
 
 Released under the [MIT License](LICENSE).

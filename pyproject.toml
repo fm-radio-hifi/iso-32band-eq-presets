@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iso-32band-eq-presets"
+version = "1.1.0"
+description = "Headroom-safe ISO 32-band (20 Hz - 20 kHz) Graphic EQ presets with typed zero-dependency validator, exporters, and CLI."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Phoenix Global Studios", email = "support@hifiradio.app" },
+]
+keywords = [
+    "equalizer",
+    "32-band-eq",
+    "audio",
+    "dsp",
+    "easyeffects",
+    "pipewire",
+    "equalizer-apo",
+    "autoeq",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.10",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+iso-eq-presets = "iso_eq_presets.cli:main"
+
+[project.urls]
+Homepage = "https://hifiradio.app/32-band-equalizer-android.html"
+Repository = "https://github.com/fm-radio-hifi/iso-32band-eq-presets"
+Issues = "https://github.com/fm-radio-hifi/iso-32band-eq-presets/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+iso_eq_presets = ["py.typed"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unreachable = true
+warn_unused_configs = true
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "T20", "S101", "PTH"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
