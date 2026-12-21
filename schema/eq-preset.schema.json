@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/fm-radio-hifi/iso-32band-eq-presets/schema/eq-preset.schema.json",
+  "title": "ISO 32-Band 1/3-Octave Graphic EQ Preset",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "category",
+    "description",
+    "preamp_db",
+    "frequencies_hz",
+    "gains_db"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64
+    },
+    "category": {
+      "type": "string",
+      "enum": ["reference", "music", "speech_radio", "environment", "hardware_class"]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 280
+    },
+    "target_use": {
+      "type": "string"
+    },
+    "preamp_db": {
+      "type": "number",
+      "minimum": -12.0,
+      "maximum": 0.0
+    },
+    "frequencies_hz": {
+      "type": "array",
+      "minItems": 32,
+      "maxItems": 32,
+      "items": { "type": "number", "minimum": 16, "maximum": 24000 }
+    },
+    "gains_db": {
+      "type": "array",
+      "minItems": 32,
+      "maxItems": 32,
+      "items": { "type": "number", "minimum": -12.0, "maximum": 12.0 }
+    }
+  }
+}
